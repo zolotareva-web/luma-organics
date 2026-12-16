@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMA ORGANICS — Premium Natural Skincare</title>
+  <style>
+    :root{
+      --milk:#F7F3EE;
+      --beige:#DCCBB8;
+      --olive:#8A9A5B;
+      --warm:#A8A29E;
+      --graphite:#2D2D2D;
+      --white:rgba(255,255,255,.72);
+      --shadow:0 30px 80px rgba(45,45,45,.11);
+      --soft-shadow:0 18px 45px rgba(45,45,45,.09);
+      --radius:34px;
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--graphite);
+      background:linear-gradient(135deg,#F7F3EE,#EFE7DD,#F7F3EE);
+      background-size:300% 300%;
+      animation:bgMove 16s ease infinite;
+      overflow-x:hidden;
+      cursor:none;
+    }
+    @keyframes bgMove{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    section{padding:120px 22px;position:relative}
+    .container{max-width:var(--max);margin:auto;position:relative;z-index:2}
+    .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--olive);font-weight:700;margin-bottom:18px}
+    h1,h2,h3{font-family: Georgia, "Times New Roman", serif;font-weight:400;line-height:.98;letter-spacing:-.04em}
+    h1{font-size:clamp(54px,9vw,128px)}
+    h2{font-size:clamp(38px,6vw,82px);margin-bottom:28px}
+    h3{font-size:28px;letter-spacing:-.03em}
+    p{line-height:1.75;color:rgba(45,45,45,.72)}
+
+    .cursor-glow{position:fixed;left:0;top:0;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(138,154,91,.16),transparent 62%);pointer-events:none;transform:translate(-50%,-50%);z-index:9999;mix-blend-mode:multiply}
+
+    /* Header */
+    .header{position:fixed;top:18px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 36px));z-index:1000;padding:16px 18px;border:1px solid rgba(255,255,255,.55);background:rgba(247,243,238,.62);backdrop-filter:blur(22px);border-radius:999px;box-shadow:0 18px 50px rgba(45,45,45,.08);display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{font-size:15px;letter-spacing:.24em;font-weight:800}.logo span{color:var(--olive)}
+    .nav{display:flex;gap:26px;font-size:13px;color:rgba(45,45,45,.72)}
+    .nav a{transition:.3s}.nav a:hover{color:var(--olive)}
+    .menu-btn{display:none;border:0;background:var(--graphite);color:#fff;border-radius:999px;padding:10px 15px}
+
+    .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:999px;border:1px solid rgba(45,45,45,.12);overflow:hidden;transition:.35s ease;will-change:transform;background:rgba(255,255,255,.42);backdrop-filter:blur(14px);font-size:14px;font-weight:700;letter-spacing:.04em}
+    .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.65) 45%,transparent 70%);transform:translateX(-120%);transition:.7s}.btn:hover::after{transform:translateX(120%)}
+    .btn.primary{background:var(--graphite);color:#fff;box-shadow:0 22px 50px rgba(45,45,45,.18)}
+    .btn:hover{transform:translateY(-4px);box-shadow:var(--soft-shadow)}
+
+    /* Hero */
+    .hero{min-height:100vh;display:flex;align-items:center;padding-top:145px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+    .hero p{font-size:18px;max-width:580px;margin:28px 0 36px}.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+    .hero-visual{position:relative;min-height:630px;border-radius:48px;background:linear-gradient(145deg,rgba(255,255,255,.54),rgba(220,203,184,.28));box-shadow:var(--shadow);overflow:hidden;border:1px solid rgba(255,255,255,.62);backdrop-filter:blur(18px)}
+    .hero-photo{position:absolute;inset:22px;border-radius:38px;background:linear-gradient(to top,rgba(45,45,45,.18),transparent 45%),url('https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=1100&q=80') center/cover;opacity:.78;filter:saturate(.72) contrast(.96)}
+    .hero-product-stage{position:absolute;inset:auto 0 42px 0;height:390px;display:flex;align-items:flex-end;justify-content:center;gap:26px;transform:translateY(var(--parallax,0px))}
+    .product-mock{position:relative;filter:drop-shadow(0 32px 35px rgba(45,45,45,.18))}
+    .bottle{width:112px;height:300px;border-radius:44px 44px 28px 28px;background:linear-gradient(90deg,rgba(255,255,255,.92),#E8DED1 45%,#fff);border:1px solid rgba(255,255,255,.9)}
+    .bottle::before{content:"";position:absolute;top:-38px;left:34px;width:44px;height:55px;border-radius:18px 18px 8px 8px;background:#fff;box-shadow:inset -10px 0 18px rgba(220,203,184,.52)}
+    .bottle::after,.jar::after,.tube::after{content:"LUMA\A ORGANICS";white-space:pre;position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:10px;letter-spacing:.22em;text-align:center;color:rgba(45,45,45,.72);font-weight:800}
+    .jar{width:170px;height:150px;border-radius:48px;background:linear-gradient(90deg,#FDFBF7,#DCCBB8,#fff);border:1px solid rgba(255,255,255,.86)}
+    .jar::before{content:"";position:absolute;top:-38px;left:10px;width:150px;height:52px;border-radius:50%;background:linear-gradient(90deg,#fff,#E8D9C8);box-shadow:0 14px 25px rgba(45,45,45,.08)}
+    .tube{width:118px;height:285px;border-radius:60px 60px 22px 22px;background:linear-gradient(90deg,#EFE7DA,#fff 52%,#D9C7B4);transform:rotate(-7deg)}
+    .tube::before{content:"";position:absolute;bottom:-24px;left:22px;width:74px;height:34px;border-radius:8px;background:#fff}
+
+    .blob{position:absolute;border-radius:45% 55% 65% 35%/45% 35% 65% 55%;background:linear-gradient(135deg,rgba(138,154,91,.28),rgba(220,203,184,.5));filter:blur(.2px);animation:blob 9s ease-in-out infinite, float 6s ease-in-out infinite}
+    .blob.one{width:420px;height:420px;right:-130px;top:100px}.blob.two{width:260px;height:260px;left:-80px;bottom:40px;animation-delay:-3s}.blob.three{width:210px;height:210px;left:4%;top:16%;opacity:.45}
+    @keyframes blob{50%{border-radius:62% 38% 42% 58%/58% 62% 38% 42%;transform:rotate(9deg)}}
+    @keyframes float{50%{translate:0 -24px}}
+
+    /* About */
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}.about-card{padding:42px;border-radius:var(--radius);background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.68);box-shadow:var(--soft-shadow);backdrop-filter:blur(18px)}
+    .about-image{min-height:520px;border-radius:44px;background:linear-gradient(to top,rgba(247,243,238,.88),rgba(247,243,238,.05)),url('https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=1000&q=80') center/cover;box-shadow:var(--shadow);position:relative;overflow:hidden}
+
+    /* Cards */
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.card{position:relative;padding:26px;border-radius:32px;background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.74);box-shadow:0 16px 45px rgba(45,45,45,.07);transition:.45s ease;overflow:hidden;backdrop-filter:blur(14px)}
+    .card:hover{transform:translateY(-12px);box-shadow:0 28px 70px rgba(45,45,45,.13)}
+    .product-card{min-height:410px;display:flex;flex-direction:column;justify-content:space-between}.product-art{height:215px;display:flex;align-items:flex-end;justify-content:center;gap:12px;background:radial-gradient(circle at 50% 82%,rgba(138,154,91,.16),transparent 42%);border-radius:28px;margin-bottom:22px}
+    .mini-bottle{width:64px;height:158px;border-radius:28px 28px 16px 16px;background:linear-gradient(90deg,#fff,#E3D4C3,#fff);position:relative}.mini-bottle::before{content:"";position:absolute;top:-26px;left:20px;width:24px;height:34px;border-radius:10px;background:#fff}.mini-jar{width:92px;height:74px;border-radius:24px;background:linear-gradient(90deg,#fff,#DCCBB8,#fff);position:relative}.mini-jar::before{content:"";position:absolute;top:-22px;left:8px;width:76px;height:28px;border-radius:50%;background:#fff}.price{font-weight:800;margin-top:14px;color:var(--olive)}
+
+    .ingredients .card{min-height:230px}.icon{width:58px;height:58px;border-radius:22px;background:linear-gradient(135deg,rgba(138,154,91,.22),rgba(220,203,184,.54));display:grid;place-items:center;margin-bottom:24px;font-size:26px}
+    .benefits{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(220,203,184,.18))}.reviews .card{min-height:260px}.stars{color:var(--olive);letter-spacing:3px;margin-bottom:20px}
+
+    /* FAQ */
+    .faq-wrap{max-width:850px;margin:auto}.faq-item{margin-bottom:14px;border-radius:26px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.72);overflow:hidden;box-shadow:0 12px 35px rgba(45,45,45,.06)}
+    .faq-q{width:100%;background:transparent;border:0;padding:24px 28px;text-align:left;display:flex;justify-content:space-between;align-items:center;font-size:18px;color:var(--graphite);cursor:pointer}.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease}.faq-a p{padding:0 28px 26px}.faq-item.active .faq-a{max-height:180px}.faq-item.active .plus{transform:rotate(45deg)}.plus{transition:.3s;font-size:28px;color:var(--olive)}
+
+    .newsletter-box{padding:58px;border-radius:46px;background:linear-gradient(135deg,rgba(45,45,45,.92),rgba(74,73,66,.94));color:#fff;box-shadow:var(--shadow);overflow:hidden}.newsletter-box p{color:rgba(255,255,255,.72)}
+    .form{margin-top:28px;display:flex;gap:12px;max-width:560px}.form input{flex:1;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:18px 22px;background:rgba(255,255,255,.12);color:#fff;outline:0}.form input::placeholder{color:rgba(255,255,255,.58)}
+
+    .contacts-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.footer{padding:40px 22px 55px;border-top:1px solid rgba(45,45,45,.08)}.footer-inner{max-width:var(--max);margin:auto;display:flex;justify-content:space-between;gap:20px;color:rgba(45,45,45,.55);font-size:14px}
+
+    .reveal{opacity:0;transform:translateY(34px);transition:1s cubic-bezier(.2,.8,.2,1)}.reveal.visible{opacity:1;transform:none}
+
+    @media(max-width:980px){.nav{display:none;position:absolute;top:76px;left:0;right:0;background:rgba(247,243,238,.96);border-radius:26px;padding:22px;box-shadow:var(--soft-shadow);flex-direction:column}.nav.open{display:flex}.menu-btn{display:block}.hero-grid,.about-grid,.contacts-grid{grid-template-columns:1fr}.grid-4{grid-template-columns:repeat(2,1fr)}.hero-visual{min-height:560px}}
+    @media(max-width:620px){body{cursor:auto}section{padding:82px 16px}.header{top:10px;width:calc(100% - 20px)}.logo{font-size:12px}.hero{padding-top:110px}.hero-visual{min-height:470px;border-radius:34px}.hero-photo{inset:14px;border-radius:28px}.hero-product-stage{scale:.78;bottom:8px}.grid-4{grid-template-columns:1fr}.form{flex-direction:column}.newsletter-box{padding:34px 24px}.footer-inner{flex-direction:column}.cursor-glow{display:none}}
+  </style>
+</head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <a class="logo" href="#hero">LUMA <span>ORGANICS</span></a>
+    <nav class="nav" id="nav">
+      <a href="#about">О бренде</a><a href="#products">Продукты</a><a href="#ingredients">Ингредиенты</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn">Меню</button>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="blob one"></div><div class="blob two"></div><div class="blob three"></div>
+    <div class="container hero-grid">
+      <div class="reveal">
+        <div class="eyebrow">botanical skincare / clean beauty</div>
+        <h1>Тихая роскошь для кожи, которая любит натуральность.</h1>
+        <p>LUMA ORGANICS создает уходовые формулы на основе растительных экстрактов, мягких текстур и современной эстетики чистоты.</p>
+        <div class="hero-actions">
+          <a class="btn primary magnetic" href="#products">Смотреть коллекцию</a>
+          <a class="btn magnetic" href="#about">Философия бренда</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal" id="heroVisual">
+        <div class="hero-photo"></div>
+        <div class="hero-product-stage">
+          <div class="product-mock bottle"></div>
+          <div class="product-mock jar"></div>
+          <div class="product-mock tube"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container about-grid">
+      <div class="about-image reveal"><div class="blob two"></div></div>
+      <div class="about-card reveal">
+        <div class="eyebrow">о бренде</div>
+        <h2>Чистые формулы. Мягкое сияние. Без лишнего шума.</h2>
+        <p>LUMA ORGANICS — это premium skincare с фокусом на баланс кожи, сенсорность и ответственную красоту. Мы выбираем природные активы, минималистичные составы и упаковку, которая выглядит спокойно, дорого и современно.</p>
+        <p style="margin-top:18px">Каждый продукт создан как ритуал: легкое нанесение, нежный аромат, чистая текстура и ощущение ухода, который не спорит с кожей.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products">
+    <div class="container">
+      <div class="eyebrow reveal">bestsellers</div>
+      <h2 class="reveal">Популярные продукты</h2>
+      <div class="grid-4">
+        <article class="card product-card reveal"><div><div class="product-art"><span class="mini-bottle"></span></div><h3>Pure Dew Serum</h3><p>Увлажняющая сыворотка с алоэ и зеленым чаем.</p></div><div class="price">3 900 ₽</div></article>
+        <article class="card product-card reveal"><div><div class="product-art"><span class="mini-jar"></span></div><h3>Velvet Cream</h3><p>Питательный крем с маслом ши и керамидами.</p></div><div class="price">4 600 ₽</div></article>
+        <article class="card product-card reveal"><div><div class="product-art"><span class="mini-bottle"></span><span class="mini-jar"></span></div><h3>Calm Mist</h3><p>Тонизирующий мист с лавандой и минералами.</p></div><div class="price">2 700 ₽</div></article>
+        <article class="card product-card reveal"><div><div class="product-art"><span class="mini-bottle"></span></div><h3>Glow Oil</h3><p>Легкое масло для сияния и восстановления барьера.</p></div><div class="price">4 200 ₽</div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ingredients -->
+  <section class="ingredients" id="ingredients">
+    <div class="container">
+      <div class="eyebrow reveal">ingredients</div>
+      <h2 class="reveal">Ингредиенты, которые работают деликатно</h2>
+      <div class="grid-4">
+        <article class="card reveal"><div class="icon">🌿</div><h3>Aloe Vera</h3><p>Успокаивает, увлажняет и помогает коже сохранять комфорт.</p></article>
+        <article class="card reveal"><div class="icon">🍵</div><h3>Green Tea</h3><p>Антиоксидантная поддержка и свежий тон кожи.</p></article>
+        <article class="card reveal"><div class="icon">🧈</div><h3>Shea Butter</h3><p>Питание, мягкость и защита от ощущения сухости.</p></article>
+        <article class="card reveal"><div class="icon">💜</div><h3>Lavender Oil</h3><p>Нежный аромат и ощущение спокойного вечернего ухода.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="benefits">
+    <div class="container">
+      <div class="eyebrow reveal">benefits</div>
+      <h2 class="reveal">Почему LUMA ощущается иначе</h2>
+      <div class="grid-4">
+        <article class="card reveal"><div class="icon">✦</div><h3>Clean составы</h3><p>Без визуального и формульного перегруза.</p></article>
+        <article class="card reveal"><div class="icon">◌</div><h3>Мягкие текстуры</h3><p>Легко наслаиваются и быстро впитываются.</p></article>
+        <article class="card reveal"><div class="icon">♻</div><h3>Eco mindset</h3><p>Ответственный подход к упаковке и производству.</p></article>
+        <article class="card reveal"><div class="icon">☾</div><h3>Daily ritual</h3><p>Уход, который хочется повторять каждый день.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="eyebrow reveal">reviews</div>
+      <h2 class="reveal">Отзывы клиентов</h2>
+      <div class="grid-4">
+        <article class="card reveal"><div class="stars">★★★★★</div><p>“Очень нежные текстуры. Ванная теперь выглядит как бутик, а кожа — как после отпуска.”</p><h3>Анна</h3></article>
+        <article class="card reveal"><div class="stars">★★★★★</div><p>“Крем плотный, но не тяжелый. Идеально под макияж, без липкости.”</p><h3>Мария</h3></article>
+        <article class="card reveal"><div class="stars">★★★★★</div><p>“Минимализм, который не скучный. Особенно понравилась сыворотка.”</p><h3>Елена</h3></article>
+        <article class="card reveal"><div class="stars">★★★★★</div><p>“Пахнет очень спокойно и дорого. Никакой химозной истории.”</p><h3>Виктория</h3></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container faq-wrap">
+      <div class="eyebrow reveal">faq</div>
+      <h2 class="reveal">Частые вопросы</h2>
+      <div class="faq-item reveal"><button class="faq-q">Подходит ли уход для чувствительной кожи?<span class="plus">+</span></button><div class="faq-a"><p>Формулы создаются мягкими и деликатными, но перед первым использованием лучше сделать патч-тест.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Есть ли продукты с сильной отдушкой?<span class="plus">+</span></button><div class="faq-a"><p>Нет, ароматическая композиция очень тонкая: свежая, травяная, почти незаметная.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Можно ли сочетать продукты между собой?<span class="plus">+</span></button><div class="faq-a"><p>Да, линейка создана как система: очищение, увлажнение, питание и сияние.</p></div></div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section>
+    <div class="container newsletter-box reveal">
+      <div class="eyebrow" style="color:#DCCBB8">newsletter</div>
+      <h2>Получайте skincare‑ритуалы и ранний доступ к новинкам</h2>
+      <p>Без спама. Только мягкие письма, которые приятно открыть утром.</p>
+      <form class="form" id="subscribeForm"><input type="email" placeholder="Ваш email" required><button class="btn primary magnetic" type="submit">Подписаться</button></form>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section id="contacts">
+    <div class="container">
+      <div class="eyebrow reveal">contacts</div>
+      <h2 class="reveal">Контакты</h2>
+      <div class="contacts-grid">
+        <div class="card reveal"><h3>Studio</h3><p>Москва, Патриаршие пруды<br>Ежедневно 10:00–21:00</p></div>
+        <div class="card reveal"><h3>Online</h3><p>hello@lumaorganics.example<br>@luma.organics</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <strong>LUMA ORGANICS</strong>
+      <span>© 2026. Premium botanical skincare.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const nav = document.getElementById('nav');
+    document.getElementById('menuBtn').addEventListener('click', () => nav.classList.toggle('open'));
+    document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.13 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Hero parallax
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY * 0.08;
+      document.documentElement.style.setProperty('--parallax', y + 'px');
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => btn.closest('.faq-item').classList.toggle('active'));
+    });
+
+    // Magnetic buttons
+    document.querySelectorAll('.magnetic').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        btn.style.transform = `translate(${(e.clientX - r.left - r.width/2) * .16}px, ${(e.clientY - r.top - r.height/2) * .22}px)`;
+      });
+      btn.addEventListener('mouseleave', () => btn.style.transform = 'translate(0,0)');
+    });
+
+    // Subtle cursor glow
+    const glow = document.querySelector('.cursor-glow');
+    window.addEventListener('mousemove', e => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+
+    // Newsletter demo
+    document.getElementById('subscribeForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      btn.textContent = 'Вы подписаны ✦';
+      setTimeout(() => btn.textContent = 'Подписаться', 2200);
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
