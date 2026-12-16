@@ -3,290 +3,162 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUMA ORGANICS — Premium Natural Skincare</title>
+  <title>BLACK VEIN TATTOO — Grunge Landing</title>
   <style>
-    :root{
-      --milk:#F7F3EE;
-      --beige:#DCCBB8;
-      --olive:#8A9A5B;
-      --warm:#A8A29E;
-      --graphite:#2D2D2D;
-      --white:rgba(255,255,255,.72);
-      --shadow:0 30px 80px rgba(45,45,45,.11);
-      --soft-shadow:0 18px 45px rgba(45,45,45,.09);
-      --radius:34px;
-      --max:1180px;
-    }
-
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color:var(--graphite);
-      background:linear-gradient(135deg,#F7F3EE,#EFE7DD,#F7F3EE);
-      background-size:300% 300%;
-      animation:bgMove 16s ease infinite;
-      overflow-x:hidden;
-      cursor:auto;
-    }
-    @keyframes bgMove{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
-
-    a{text-decoration:none;color:inherit}
-    img{max-width:100%;display:block}
-    section{padding:120px 22px;position:relative}
-    .container{max-width:var(--max);margin:auto;position:relative;z-index:2}
-    .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--olive);font-weight:700;margin-bottom:18px}
-    h1,h2,h3{font-family: Georgia, "Times New Roman", serif;font-weight:400;line-height:.98;letter-spacing:-.04em}
-    h1{font-size:clamp(42px,5.25vw,78px);line-height:1.04;overflow-wrap:break-word}
-    h2{font-size:clamp(38px,6vw,82px);margin-bottom:28px}
-    h3{font-size:28px;letter-spacing:-.03em}
-    p{line-height:1.75;color:rgba(45,45,45,.72)}
-
-    .cursor-glow{position:fixed;left:0;top:0;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(138,154,91,.16),transparent 62%);pointer-events:none;transform:translate(-50%,-50%);z-index:9999;mix-blend-mode:multiply}
-
-    /* Header */
-    .header{position:fixed;top:18px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 36px));z-index:1000;padding:16px 18px;border:1px solid rgba(255,255,255,.55);background:rgba(247,243,238,.62);backdrop-filter:blur(22px);border-radius:999px;box-shadow:0 18px 50px rgba(45,45,45,.08);display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .logo{font-size:15px;letter-spacing:.24em;font-weight:800}.logo span{color:var(--olive)}
-    .nav{display:flex;gap:26px;font-size:13px;color:rgba(45,45,45,.72)}
-    .nav a{transition:.3s}.nav a:hover{color:var(--olive)}
-    .menu-btn{display:none;border:0;background:var(--graphite);color:#fff;border-radius:999px;padding:10px 15px}
-
-    .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:999px;border:1px solid rgba(45,45,45,.12);overflow:hidden;transition:.35s ease;will-change:transform;background:rgba(255,255,255,.42);backdrop-filter:blur(14px);font-size:14px;font-weight:700;letter-spacing:.04em}
-    .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.65) 45%,transparent 70%);transform:translateX(-120%);transition:.7s}.btn:hover::after{transform:translateX(120%)}
-    .btn.primary{background:var(--graphite);color:#fff;box-shadow:0 22px 50px rgba(45,45,45,.18)}
-    .btn:hover{transform:translateY(-4px);box-shadow:var(--soft-shadow)}
-
-    /* Hero */
-    .hero{min-height:100vh;display:flex;align-items:center;padding-top:120px;padding-bottom:64px;overflow:hidden}
-    .hero-grid{display:grid;width:100%;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,4vw,56px);align-items:center}
-    .hero-grid > *{min-width:0}
-    .hero p{font-size:18px;max-width:580px;margin:24px 0 30px}.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
-    .hero-visual{position:relative;width:100%;max-width:510px;justify-self:center;aspect-ratio:2/3;padding:10px;border-radius:38px;background:rgba(255,255,255,.48);box-shadow:var(--shadow);overflow:hidden;border:1px solid rgba(255,255,255,.62)}
-    .hero-photo{width:100%;height:100%;object-fit:cover;border-radius:29px;display:block}
-
-    .blob{position:absolute;border-radius:45% 55% 65% 35%/45% 35% 65% 55%;background:linear-gradient(135deg,rgba(138,154,91,.28),rgba(220,203,184,.5));filter:blur(.2px);animation:blob 9s ease-in-out infinite, float 6s ease-in-out infinite}
-    .blob.one{width:420px;height:420px;right:-130px;top:100px}.blob.two{width:260px;height:260px;left:-80px;bottom:40px;animation-delay:-3s}.blob.three{width:210px;height:210px;left:4%;top:16%;opacity:.45}
-    @keyframes blob{50%{border-radius:62% 38% 42% 58%/58% 62% 38% 42%;transform:rotate(9deg)}}
-    @keyframes float{50%{translate:0 -24px}}
-
-    /* About */
-    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}.about-card{padding:42px;border-radius:var(--radius);background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.68);box-shadow:var(--soft-shadow);backdrop-filter:blur(18px)}
-    .about-image{min-height:520px;border-radius:44px;background:linear-gradient(to top,rgba(247,243,238,.88),rgba(247,243,238,.05)),url('https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=1000&q=80') center/cover;box-shadow:var(--shadow);position:relative;overflow:hidden}
-
-    /* Cards */
-    .grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.card{position:relative;padding:26px;border-radius:32px;background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.74);box-shadow:0 16px 45px rgba(45,45,45,.07);transition:.45s ease;overflow:hidden;backdrop-filter:blur(14px)}
-    .card:hover{transform:translateY(-12px);box-shadow:0 28px 70px rgba(45,45,45,.13)}
-    .product-card{min-width:0;min-height:0;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
-    .product-art{width:100%;aspect-ratio:1/1;border-radius:22px;overflow:hidden;background:#eee3d7;margin-bottom:20px}
-    .product-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s ease}
-    .product-card:hover .product-art img{transform:scale(1.035)}
-    .product-card h3{margin:0 12px 7px;font-size:clamp(23px,2.1vw,28px);line-height:1.1}
-    .product-card p{margin:0 12px;line-height:1.6;font-size:15px}
-    .price{font-weight:800;margin:0 12px 12px;color:#667541}
-    @media(max-width:620px){.product-card{padding:12px}.product-card h3{font-size:28px}.product-card p{font-size:16px}}
-
-    .ingredients .card{min-height:230px}.icon{width:58px;height:58px;border-radius:22px;background:linear-gradient(135deg,rgba(138,154,91,.22),rgba(220,203,184,.54));display:grid;place-items:center;margin-bottom:24px;font-size:26px}
-    .benefits{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(220,203,184,.18))}.reviews .card{min-height:260px}.stars{color:var(--olive);letter-spacing:3px;margin-bottom:20px}
-
-    /* FAQ */
-    .faq-wrap{max-width:850px;margin:auto}.faq-item{margin-bottom:14px;border-radius:26px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.72);overflow:hidden;box-shadow:0 12px 35px rgba(45,45,45,.06)}
-    .faq-q{width:100%;background:transparent;border:0;padding:24px 28px;text-align:left;display:flex;justify-content:space-between;align-items:center;font-size:18px;color:var(--graphite);cursor:pointer}.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease}.faq-a p{padding:0 28px 26px}.faq-item.active .faq-a{max-height:180px}.faq-item.active .plus{transform:rotate(45deg)}.plus{transition:.3s;font-size:28px;color:var(--olive)}
-
-    .newsletter-box{padding:58px;border-radius:46px;background:linear-gradient(135deg,rgba(45,45,45,.92),rgba(74,73,66,.94));color:#fff;box-shadow:var(--shadow);overflow:hidden}.newsletter-box p{color:rgba(255,255,255,.72)}
-    .form{margin-top:28px;display:flex;gap:12px;max-width:560px}.form input{flex:1;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:18px 22px;background:rgba(255,255,255,.12);color:#fff;outline:0}.form input::placeholder{color:rgba(255,255,255,.58)}
-
-    .contacts-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.footer{padding:40px 22px 55px;border-top:1px solid rgba(45,45,45,.08)}.footer-inner{max-width:var(--max);margin:auto;display:flex;justify-content:space-between;gap:20px;color:rgba(45,45,45,.55);font-size:14px}
-
-    .reveal{opacity:0;transform:translateY(34px);transition:1s cubic-bezier(.2,.8,.2,1)}.reveal.visible{opacity:1;transform:none}
-
-    @media(max-width:980px){.nav{display:none;position:absolute;top:76px;left:0;right:0;background:rgba(247,243,238,.96);border-radius:26px;padding:22px;box-shadow:var(--soft-shadow);flex-direction:column}.nav.open{display:flex}.menu-btn{display:block}.hero-grid,.about-grid,.contacts-grid{grid-template-columns:1fr}.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-visual{max-width:440px}.hero{padding-bottom:64px}.hero h1{font-size:clamp(42px,7vw,68px)}}
-    @media(max-width:620px){body{cursor:auto}section{padding:82px 16px}.header{top:10px;width:calc(100% - 20px)}.logo{font-size:12px}.hero{padding-top:110px}.hero-visual{max-width:360px;padding:7px;border-radius:28px}.hero-photo{border-radius:21px}.hero h1{font-size:clamp(36px,9.5vw,52px)}.hero p{font-size:16px}.hero-actions{gap:10px}.hero-actions .btn{padding:14px 18px}.grid-4{grid-template-columns:1fr}.form{flex-direction:column}.newsletter-box{padding:34px 24px}.footer-inner{flex-direction:column}.cursor-glow{display:none}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.cursor-glow{display:none}}
+    *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Arial,Helvetica,sans-serif;background:#070707;color:#f4f4f4;overflow-x:hidden}a{text-decoration:none;color:inherit}button,input,textarea{font-family:inherit}.container{width:min(1180px,calc(100% - 32px));margin:auto}.noise{position:absolute;inset:0;z-index:9999;pointer-events:none;opacity:.13;background-image:radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 1px),radial-gradient(circle at 80% 70%,#fff 0 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:6px 6px,10px 10px,44px 44px;mix-blend-mode:screen}.header{position:fixed;top:0;left:0;width:100%;z-index:50;background:rgba(5,5,5,.72);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.14)}.header-inner{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:24px;font-weight:950;letter-spacing:-1px}.logo span{color:#ff1d2d}.nav{display:flex;gap:22px;text-transform:uppercase;font-size:13px;font-weight:900;color:#ddd}.nav a{position:relative}.nav a:after{content:"";position:absolute;left:0;bottom:-8px;width:0;height:2px;background:#ff1d2d;transition:.3s}.nav a:hover:after{width:100%}.burger{display:none;background:none;border:1px solid rgba(255,255,255,.2);color:#fff;width:42px;height:42px;font-size:24px}.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;background:radial-gradient(circle at 20% 24%,rgba(255,29,45,.32),transparent 27%),radial-gradient(circle at 85% 70%,rgba(255,255,255,.12),transparent 22%),linear-gradient(135deg,#050505,#191919 55%,#070707)}.hero-bg{position:absolute;inset:-12%;background:linear-gradient(115deg,transparent 0 31%,rgba(255,29,45,.2) 31% 33%,transparent 33%),repeating-linear-gradient(-8deg,rgba(255,255,255,.055) 0 2px,transparent 2px 14px);will-change:transform}.hero:after{content:"INK / BLOOD / FIRE";position:absolute;right:-70px;bottom:80px;font-size:clamp(52px,9vw,150px);font-weight:950;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);transform:rotate(-8deg)}.hero-content{position:relative;z-index:3;max-width:960px;padding-top:80px}.tag{display:inline-flex;gap:12px;align-items:center;color:#ff1d2d;text-transform:uppercase;font-weight:950;letter-spacing:2px;font-size:13px;margin-bottom:22px}.tag:before{content:"";width:44px;height:2px;background:#ff1d2d}.glitch{position:relative;font-size:clamp(58px,12vw,168px);line-height:.78;letter-spacing:-8px;font-weight:950;text-transform:uppercase;text-shadow:5px 5px 0 #ff1d2d}.glitch:before,.glitch:after{content:attr(data-text);position:absolute;inset:0;opacity:.78;pointer-events:none}.glitch:before{color:#ff1d2d;clip-path:inset(0 0 56% 0);animation:g1 2s infinite linear alternate-reverse}.glitch:after{color:#fff;clip-path:inset(48% 0 0 0);animation:g2 1.5s infinite linear alternate-reverse}@keyframes g1{0%{transform:translate(2px,-2px)}35%{transform:translate(8px,-4px)}36%{transform:translate(-6px,1px)}100%{transform:translate(-2px,-3px)}}@keyframes g2{0%{transform:translate(-3px,2px)}45%{transform:translate(-9px,4px)}46%{transform:translate(7px,-1px)}100%{transform:translate(4px,3px)}}.hero-text{font-size:clamp(18px,2vw,24px);line-height:1.45;color:#d0d0d0;margin:34px 0;max-width:650px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;background:#ff1d2d;border:1px solid #ff1d2d;color:#fff;font-weight:950;text-transform:uppercase;letter-spacing:1px;box-shadow:7px 7px 0 #fff;transition:.25s;cursor:pointer}.btn:hover{background:#fff;color:#050505;box-shadow:7px 7px 0 #ff1d2d;transform:translate(-2px,-2px)}.btn.alt{background:transparent;border-color:#fff;box-shadow:7px 7px 0 #ff1d2d}.ticker{overflow:hidden;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);background:#ff1d2d;color:#fff;white-space:nowrap}.ticker-track{display:inline-block;padding:16px 0;font-size:24px;font-weight:950;text-transform:uppercase;animation:ticker 18s linear infinite}@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}section{position:relative;padding:105px 0;overflow:hidden}.section-title{font-size:clamp(38px,7vw,90px);line-height:.9;letter-spacing:-4px;text-transform:uppercase;margin-bottom:42px}.section-title span{color:#ff1d2d;text-shadow:3px 3px 0 #fff}.grid{display:grid;gap:22px}.about-grid{grid-template-columns:1fr .9fr;align-items:center}.text{font-size:18px;line-height:1.7;color:#cfcfcf}.poster{min-height:430px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(145deg,rgba(255,29,45,.26),transparent 34%),linear-gradient(35deg,#202020,#090909);position:relative;box-shadow:0 28px 70px rgba(0,0,0,.42);overflow:hidden}.poster:before{content:"BLACK\A VEIN";white-space:pre;position:absolute;left:28px;bottom:26px;font-size:72px;line-height:.82;font-weight:950;color:#fff;text-shadow:5px 5px 0 #ff1d2d}.poster svg{position:absolute;right:-35px;top:32px;width:70%;height:70%;opacity:.9}.cards{grid-template-columns:repeat(3,1fr)}.card{position:relative;min-height:220px;padding:28px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(145deg,#171717,#0b0b0b);overflow:hidden;transition:.3s}.card:hover{transform:translateY(-9px) rotate(-1deg);border-color:#ff1d2d;box-shadow:12px 12px 0 rgba(255,29,45,.9)}.card h3{font-size:28px;text-transform:uppercase;margin-bottom:12px}.card p{color:#bbb;line-height:1.55}.card:after{content:"";position:absolute;right:-35px;bottom:-35px;width:120px;height:120px;border:18px solid rgba(255,29,45,.22);border-radius:50%}.portfolio{grid-template-columns:repeat(4,1fr)}.work{aspect-ratio:3/4;min-height:0;position:relative;border:1px solid rgba(255,255,255,.14);overflow:hidden;background:#151515;transition:.35s}.work:hover{transform:scale(1.035);z-index:2}.work img{width:100%;height:100%;object-fit:cover;display:block;filter:none}.work:after{content:attr(data-title);position:absolute;left:16px;bottom:16px;background:#ff1d2d;color:#fff;padding:9px 12px;font-weight:950;text-transform:uppercase}.masters{grid-template-columns:repeat(3,1fr)}.master-img{aspect-ratio:1/1;overflow:hidden;margin:-28px -28px 22px;border-bottom:1px solid rgba(255,255,255,.14)}.master-img img{display:block;width:100%;height:100%;object-fit:cover;filter:none}.steps{counter-reset:step;grid-template-columns:repeat(5,1fr)}.step{min-height:190px;padding:22px;border-left:3px solid #ff1d2d;background:rgba(255,255,255,.045)}.step:before{counter-increment:step;content:"0" counter(step);display:block;font-size:42px;font-weight:950;color:#ff1d2d;margin-bottom:15px}.prices{grid-template-columns:repeat(3,1fr)}.price{padding:34px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(160deg,#171717,#080808)}.price strong{display:block;font-size:42px;color:#ff1d2d;margin:18px 0}.reviews{grid-template-columns:repeat(3,1fr)}.review{padding:28px;background:#111;border:1px dashed rgba(255,255,255,.22);transform:rotate(-1deg)}.review:nth-child(2){transform:rotate(1deg)}.faq-item{border-bottom:1px solid rgba(255,255,255,.16)}.faq-q{width:100%;padding:24px 0;background:none;border:none;color:#fff;text-align:left;font-size:22px;font-weight:950;text-transform:uppercase;display:flex;justify-content:space-between;cursor:pointer}.faq-a{max-height:0;overflow:hidden;color:#c7c7c7;line-height:1.7;transition:.35s}.faq-item.active .faq-a{max-height:160px;padding-bottom:24px}.contact-grid{grid-template-columns:.9fr 1.1fr}.form{display:grid;gap:14px}.form input,.form textarea{width:100%;padding:17px;background:#101010;border:1px solid rgba(255,255,255,.16);color:#fff;font-size:16px;outline:none}.form textarea{min-height:140px;resize:vertical}.footer{padding:35px 0;border-top:1px solid rgba(255,255,255,.14);color:#aaa}.reveal{opacity:0;transform:translateY(42px) rotate(-1deg);transition:.8s ease}.reveal.active{opacity:1;transform:translateY(0) rotate(0)}.sticker{position:absolute;padding:10px 16px;background:#fff;color:#050505;font-weight:950;text-transform:uppercase;transform:rotate(-9deg);box-shadow:7px 7px 0 #ff1d2d}.s1{right:8%;top:120px}.s2{left:5%;bottom:90px;transform:rotate(8deg)}@media(max-width:920px){.nav{position:absolute;top:74px;left:0;width:100%;display:none;flex-direction:column;background:#070707;padding:20px 16px;border-bottom:1px solid rgba(255,255,255,.14)}.nav.open{display:flex}.burger{display:block}.about-grid,.contact-grid,.cards,.masters,.prices,.reviews{grid-template-columns:1fr 1fr}.portfolio{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.glitch{letter-spacing:-4px}}@media(max-width:620px){section{padding:76px 0}.about-grid,.contact-grid,.cards,.masters,.prices,.reviews,.portfolio,.steps{grid-template-columns:1fr}.hero-content{padding-top:90px}.section-title{letter-spacing:-2px}.poster{min-height:330px}.poster:before{font-size:54px}.work{height:auto}.ticker-track{font-size:18px}.sticker{display:none}.logo{font-size:20px}}
   </style>
 </head>
 <body>
-  <div class="cursor-glow" aria-hidden="true"></div>
+ 
 
-  <!-- Header -->
+  <!-- HEADER -->
   <header class="header">
-    <a class="logo" href="#hero">LUMA <span>ORGANICS</span></a>
-    <nav class="nav" id="nav">
-      <a href="#about">О бренде</a><a href="#products">Продукты</a><a href="#ingredients">Ингредиенты</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
-    </nav>
-    <button class="menu-btn" id="menuBtn">Меню</button>
+    <div class="container header-inner">
+      <a class="logo" href="#hero">BLACK <span>VEIN</span></a>
+      <nav class="nav" id="nav">
+        <a href="#about">О студии</a><a href="#styles">Стили</a><a href="#portfolio">Портфолио</a><a href="#masters">Мастера</a><a href="#price">Прайс</a><a href="#contact">Запись</a>
+      </nav>
+      <button class="burger" id="burger">☰</button>
+    </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero" id="hero">
-    <div class="blob one"></div><div class="blob two"></div><div class="blob three"></div>
-    <div class="container hero-grid">
-      <div class="reveal">
-        <div class="eyebrow">botanical skincare / clean beauty</div>
-        <h1>Тихая роскошь для кожи, которая любит натуральность.</h1>
-        <p>LUMA ORGANICS создает уходовые формулы на основе растительных экстрактов, мягких текстур и современной эстетики чистоты.</p>
-        <div class="hero-actions">
-          <a class="btn primary magnetic" href="#products">Смотреть коллекцию</a>
-          <a class="btn magnetic" href="#about">Философия бренда</a>
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="hero">
+       <div class="noise"></div>
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="container hero-content">
+        <div class="tag">tattoo studio / since 2018</div>
+        <h1 class="glitch" data-text="BLACK VEIN">BLACK VEIN</h1>
+        <p class="hero-text">Авторские татуировки в дерзком гранж-стиле: чернила, характер и эскизы, которые не выглядят как обои из Pinterest.</p>
+        <div style="display:flex;gap:18px;flex-wrap:wrap">
+          <a href="#contact" class="btn magnetic">Записаться</a>
+          <a href="#portfolio" class="btn alt">Смотреть работы</a>
         </div>
       </div>
-      <div class="hero-visual reveal" id="heroVisual">
-        <img class="hero-photo" src="images/hero-collection.webp" width="1000" height="1500" alt="Коллекция уходовой косметики LUMA ORGANICS на каменных подставках">
+    </section>
+
+    <div class="ticker"><div class="ticker-track">BLACKWORK ✦ REALISM ✦ OLD SCHOOL ✦ LETTERING ✦ MINIMAL ✦ NEO TRADITIONAL ✦ BLACKWORK ✦ REALISM ✦ OLD SCHOOL ✦ LETTERING ✦ MINIMAL ✦ NEO TRADITIONAL ✦ </div></div>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <span class="sticker s1">no regrets</span>
+      <div class="container grid about-grid reveal">
+        <div>
+          <div class="tag">о студии</div>
+          <h2 class="section-title">Чернила <span>с характером</span></h2>
+          <p class="text">BLACK VEIN TATTOO — это студия для тех, кто хочет не просто рисунок на коже, а визуальный след. Мы делаем индивидуальные эскизы, работаем стерильно, честно обсуждаем идею и доводим тату до состояния «да, это оно».</p>
+        </div>
+        <div class="poster">
+          <svg viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M250 54C312 114 391 126 402 214C414 314 337 425 250 450C163 425 86 314 98 214C109 126 188 114 250 54Z" stroke="white" stroke-width="18"/>
+            <path d="M162 238C190 207 218 207 246 238C274 207 302 207 330 238" stroke="#ff1d2d" stroke-width="18" stroke-linecap="round"/>
+            <path d="M250 122V404" stroke="white" stroke-width="15" stroke-linecap="round"/>
+            <path d="M185 330C222 357 278 357 315 330" stroke="#ff1d2d" stroke-width="16" stroke-linecap="round"/>
+          </svg>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- About -->
-  <section id="about">
-    <div class="container about-grid">
-      <div class="about-image reveal"><div class="blob two"></div></div>
-      <div class="about-card reveal">
-        <div class="eyebrow">о бренде</div>
-        <h2>Чистые формулы. Мягкое сияние. Без лишнего шума.</h2>
-        <p>LUMA ORGANICS — это premium skincare с фокусом на баланс кожи, сенсорность и ответственную красоту. Мы выбираем природные активы, минималистичные составы и упаковку, которая выглядит спокойно, дорого и современно.</p>
-        <p style="margin-top:18px">Каждый продукт создан как ритуал: легкое нанесение, нежный аромат, чистая текстура и ощущение ухода, который не спорит с кожей.</p>
+    <!-- STYLES -->
+    <section id="styles">
+      <div class="container reveal">
+        <div class="tag">наши стили</div>
+        <h2 class="section-title">Выбери свой <span>след</span></h2>
+        <div class="grid cards">
+          <div class="card"><h3>Blackwork</h3><p>Плотный черный, графика, символы, мощные формы и максимальный контраст.</p></div>
+          <div class="card"><h3>Realism</h3><p>Портреты, детали, объем и реалистичная глубина изображения.</p></div>
+          <div class="card"><h3>Old School</h3><p>Классика: жирный контур, яркие цвета, розы, черепа, кинжалы.</p></div>
+          <div class="card"><h3>Lettering</h3><p>Надписи, шрифты, каллиграфия и фразы, которые не хочется объяснять каждому второму.</p></div>
+          <div class="card"><h3>Minimal</h3><p>Тонкие линии, чистые формы и спокойная эстетика без лишнего шума.</p></div>
+          <div class="card"><h3>Neo Traditional</h3><p>Яркие композиции, декоративность и современная подача классики.</p></div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Products -->
-  <section id="products">
-    <div class="container">
-      <div class="eyebrow reveal">bestsellers</div>
-      <h2 class="reveal">Популярные продукты</h2>
-      <div class="grid-4">
-        <article class="card product-card reveal"><div><div class="product-art"><img src="images/pure-dew-serum.webp" alt="Pure Dew Serum — увлажняющая сыворотка" width="1000" height="1000" loading="lazy" decoding="async"></div><h3>Pure Dew Serum</h3><p>Увлажняющая сыворотка с алоэ и зеленым чаем.</p></div><div class="price">3 900 ₽</div></article>
-        <article class="card product-card reveal"><div><div class="product-art"><img src="images/velvet-cream.webp" alt="Velvet Cream — питательный крем" width="1000" height="1000" loading="lazy" decoding="async"></div><h3>Velvet Cream</h3><p>Питательный крем с маслом ши и керамидами.</p></div><div class="price">4 600 ₽</div></article>
-        <article class="card product-card reveal"><div><div class="product-art"><img src="images/calm-mist.webp" alt="Calm Mist — тонизирующий мист" width="1000" height="1000" loading="lazy" decoding="async"></div><h3>Calm Mist</h3><p>Тонизирующий мист с лавандой и минералами.</p></div><div class="price">2 700 ₽</div></article>
-        <article class="card product-card reveal"><div><div class="product-art"><img src="images/glow-oil.webp" alt="Glow Oil — масло для лица" width="1000" height="1000" loading="lazy" decoding="async"></div><h3>Glow Oil</h3><p>Легкое масло для сияния и восстановления барьера.</p></div><div class="price">4 200 ₽</div></article>
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+      <span class="sticker s2">fresh ink</span>
+      <div class="container reveal">
+        <div class="tag">портфолио</div>
+        <h2 class="section-title">Работы <span>мастеров</span></h2>
+        <div class="grid portfolio">
+          <div class="work" data-title="dragon"><img alt="Татуировка дракона в стиле blackwork" src="images/dragon.webp" width="900" height="1200" loading="lazy" decoding="async"></div>
+          <div class="work" data-title="skull"><img alt="Реалистичная чёрно-серая татуировка черепа" src="images/skull.webp" width="900" height="1200" loading="lazy" decoding="async"></div>
+          <div class="work" data-title="lettering"><img alt="Готический леттеринг NO PAIN NO STORY" src="images/lettering.webp" width="900" height="1200" loading="lazy" decoding="async"></div>
+          <div class="work" data-title="rose"><img alt="Красная роза в стиле old school" src="images/rose.webp" width="900" height="1200" loading="lazy" decoding="async"></div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Ingredients -->
-  <section class="ingredients" id="ingredients">
-    <div class="container">
-      <div class="eyebrow reveal">ingredients</div>
-      <h2 class="reveal">Ингредиенты, которые работают деликатно</h2>
-      <div class="grid-4">
-        <article class="card reveal"><div class="icon">🌿</div><h3>Aloe Vera</h3><p>Успокаивает, увлажняет и помогает коже сохранять комфорт.</p></article>
-        <article class="card reveal"><div class="icon">🍵</div><h3>Green Tea</h3><p>Антиоксидантная поддержка и свежий тон кожи.</p></article>
-        <article class="card reveal"><div class="icon">🧈</div><h3>Shea Butter</h3><p>Питание, мягкость и защита от ощущения сухости.</p></article>
-        <article class="card reveal"><div class="icon">💜</div><h3>Lavender Oil</h3><p>Нежный аромат и ощущение спокойного вечернего ухода.</p></article>
+    <!-- MASTERS -->
+    <section id="masters">
+      <div class="container reveal">
+        <div class="tag">команда</div>
+        <h2 class="section-title">Мастера <span>иглы</span></h2>
+        <div class="grid masters">
+          <div class="card"><div class="master-img"><img alt="Рэй — мастер blackwork и графики" src="images/ray.webp" width="900" height="900" loading="lazy" decoding="async"></div><h3>Рэй</h3><p>Blackwork, графика, крупные проекты. Опыт 8 лет.</p></div>
+          <div class="card"><div class="master-img"><img alt="Ника — мастер реализма" src="images/nika.webp" width="900" height="900" loading="lazy" decoding="async"></div><h3>Ника</h3><p>Realism, портреты, мягкая детализация. Опыт 6 лет.</p></div>
+          <div class="card"><div class="master-img"><img alt="Марк — мастер old school и леттеринга" src="images/mark.webp" width="900" height="900" loading="lazy" decoding="async"></div><h3>Марк</h3><p>Old School, lettering, цветные композиции. Опыт 7 лет.</p></div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Benefits -->
-  <section class="benefits">
-    <div class="container">
-      <div class="eyebrow reveal">benefits</div>
-      <h2 class="reveal">Почему LUMA ощущается иначе</h2>
-      <div class="grid-4">
-        <article class="card reveal"><div class="icon">✦</div><h3>Clean составы</h3><p>Без визуального и формульного перегруза.</p></article>
-        <article class="card reveal"><div class="icon">◌</div><h3>Мягкие текстуры</h3><p>Легко наслаиваются и быстро впитываются.</p></article>
-        <article class="card reveal"><div class="icon">♻</div><h3>Eco mindset</h3><p>Ответственный подход к упаковке и производству.</p></article>
-        <article class="card reveal"><div class="icon">☾</div><h3>Daily ritual</h3><p>Уход, который хочется повторять каждый день.</p></article>
+    <!-- PROCESS -->
+    <section>
+      <div class="container reveal">
+        <div class="tag">процесс</div>
+        <h2 class="section-title">Как мы <span>работаем</span></h2>
+        <div class="grid steps"><div class="step"><h3>Консультация</h3><p>Обсуждаем идею.</p></div><div class="step"><h3>Эскиз</h3><p>Рисуем под тебя.</p></div><div class="step"><h3>Подготовка</h3><p>Стерильно и спокойно.</p></div><div class="step"><h3>Сеанс</h3><p>Делаем тату.</p></div><div class="step"><h3>Уход</h3><p>Объясняем заживление.</p></div></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Reviews -->
-  <section class="reviews" id="reviews">
-    <div class="container">
-      <div class="eyebrow reveal">reviews</div>
-      <h2 class="reveal">Отзывы клиентов</h2>
-      <div class="grid-4">
-        <article class="card reveal"><div class="stars">★★★★★</div><p>“Очень нежные текстуры. Ванная теперь выглядит как бутик, а кожа — как после отпуска.”</p><h3>Анна</h3></article>
-        <article class="card reveal"><div class="stars">★★★★★</div><p>“Крем плотный, но не тяжелый. Идеально под макияж, без липкости.”</p><h3>Мария</h3></article>
-        <article class="card reveal"><div class="stars">★★★★★</div><p>“Минимализм, который не скучный. Особенно понравилась сыворотка.”</p><h3>Елена</h3></article>
-        <article class="card reveal"><div class="stars">★★★★★</div><p>“Пахнет очень спокойно и дорого. Никакой химозной истории.”</p><h3>Виктория</h3></article>
+    <!-- PRICE -->
+    <section id="price">
+      <div class="container reveal">
+        <div class="tag">прайс</div>
+        <h2 class="section-title">Стоимость <span>работ</span></h2>
+        <div class="grid prices"><div class="price"><h3>Мини-сеанс</h3><strong>от 3 000 ₽</strong><p>Небольшие тату, символы, надписи.</p></div><div class="price"><h3>Индивидуальный эскиз</h3><strong>от 5 000 ₽</strong><p>Разработка уникальной идеи.</p></div><div class="price"><h3>Перекрытие</h3><strong>от 7 000 ₽</strong><p>Исправление или cover-up старой тату.</p></div></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FAQ -->
-  <section id="faq">
-    <div class="container faq-wrap">
-      <div class="eyebrow reveal">faq</div>
-      <h2 class="reveal">Частые вопросы</h2>
-      <div class="faq-item reveal"><button class="faq-q">Подходит ли уход для чувствительной кожи?<span class="plus">+</span></button><div class="faq-a"><p>Формулы создаются мягкими и деликатными, но перед первым использованием лучше сделать патч-тест.</p></div></div>
-      <div class="faq-item reveal"><button class="faq-q">Есть ли продукты с сильной отдушкой?<span class="plus">+</span></button><div class="faq-a"><p>Нет, ароматическая композиция очень тонкая: свежая, травяная, почти незаметная.</p></div></div>
-      <div class="faq-item reveal"><button class="faq-q">Можно ли сочетать продукты между собой?<span class="plus">+</span></button><div class="faq-a"><p>Да, линейка создана как система: очищение, увлажнение, питание и сияние.</p></div></div>
-    </div>
-  </section>
-
-  <!-- Newsletter -->
-  <section>
-    <div class="container newsletter-box reveal">
-      <div class="eyebrow" style="color:#DCCBB8">newsletter</div>
-      <h2>Получайте skincare‑ритуалы и ранний доступ к новинкам</h2>
-      <p>Без спама. Только мягкие письма, которые приятно открыть утром.</p>
-      <form class="form" id="subscribeForm"><input type="email" placeholder="Ваш email" required><button class="btn primary magnetic" type="submit">Подписаться</button></form>
-    </div>
-  </section>
-
-  <!-- Contacts -->
-  <section id="contacts">
-    <div class="container">
-      <div class="eyebrow reveal">contacts</div>
-      <h2 class="reveal">Контакты</h2>
-      <div class="contacts-grid">
-        <div class="card reveal"><h3>Studio</h3><p>Москва, Патриаршие пруды<br>Ежедневно 10:00–21:00</p></div>
-        <div class="card reveal"><h3>Online</h3><p>hello@lumaorganics.example<br>@luma.organics</p></div>
+    <!-- REVIEWS -->
+    <section>
+      <div class="container reveal">
+        <div class="tag">отзывы</div>
+        <h2 class="section-title">Клиенты <span>говорят</span></h2>
+        <div class="grid reviews"><div class="review"><p>«Сделали эскиз лучше, чем я представляла. Атмосфера огонь.»</p><br><b>— Алина</b></div><div class="review"><p>«Чисто, спокойно, профессионально. Тату зажила идеально.»</p><br><b>— Дима</b></div><div class="review"><p>«Пришел с кривой идеей, ушел с нормальной тату. Магия.»</p><br><b>— Кирилл</b></div></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-inner">
-      <strong>LUMA ORGANICS</strong>
-      <span>© 2026. Premium botanical skincare.</span>
-    </div>
-  </footer>
+    <!-- FAQ -->
+    <section>
+      <div class="container reveal">
+        <div class="tag">faq</div>
+        <h2 class="section-title">Вопросы <span>без паники</span></h2>
+        <div class="faq-item"><button class="faq-q">Больно ли делать тату? <span>+</span></button><div class="faq-a">Ощущения зависят от места и размера. Перед сеансом мастер расскажет, чего ожидать.</div></div>
+        <div class="faq-item"><button class="faq-q">Как подготовиться? <span>+</span></button><div class="faq-a">Выспаться, поесть, не пить алкоголь за сутки и взять удобную одежду.</div></div>
+        <div class="faq-item"><button class="faq-q">Как ухаживать? <span>+</span></button><div class="faq-a">После сеанса дадим подробную памятку по уходу и заживлению.</div></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container grid contact-grid reveal">
+        <div><div class="tag">запись</div><h2 class="section-title">Забей дату <span>на коже</span></h2><p class="text">Оставь заявку — мы свяжемся, уточним идею, размер, место и подберем мастера.</p><br><p class="text"><b>Адрес:</b> ул. Чернильная, 13<br><b>Телефон:</b> +7 999 000-13-13<br><b>Время:</b> 11:00–22:00</p></div>
+        <form class="form"><input placeholder="Имя"><input placeholder="Телефон"><input placeholder="Идея тату"><textarea placeholder="Опиши размер, место и стиль"></textarea><button class="btn" type="button">Отправить заявку</button></form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container">© 2026 BLACK VEIN TATTOO.</div></footer>
 
   <script>
-    // Mobile menu
-    const nav = document.getElementById('nav');
-    document.getElementById('menuBtn').addEventListener('click', () => nav.classList.toggle('open'));
-    document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
-
-    // Reveal on scroll
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
-    }, { threshold: 0.13 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-
-    // FAQ accordion
-    document.querySelectorAll('.faq-q').forEach(btn => {
-      btn.addEventListener('click', () => btn.closest('.faq-item').classList.toggle('active'));
-    });
-
-    // Magnetic buttons
-    document.querySelectorAll('.magnetic').forEach(btn => {
-      btn.addEventListener('mousemove', e => {
-        const r = btn.getBoundingClientRect();
-        btn.style.transform = `translate(${(e.clientX - r.left - r.width/2) * .16}px, ${(e.clientY - r.top - r.height/2) * .22}px)`;
-      });
-      btn.addEventListener('mouseleave', () => btn.style.transform = 'translate(0,0)');
-    });
-
-    // Subtle cursor glow
-    const glow = document.querySelector('.cursor-glow');
-    window.addEventListener('mousemove', e => {
-      glow.style.left = e.clientX + 'px';
-      glow.style.top = e.clientY + 'px';
-    });
-
-    // Newsletter demo
-    document.getElementById('subscribeForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const btn = e.target.querySelector('button');
-      btn.textContent = 'Вы подписаны ✦';
-      setTimeout(() => btn.textContent = 'Подписаться', 2200);
-      e.target.reset();
-    });
+    const burger=document.getElementById('burger'),nav=document.getElementById('nav');burger.addEventListener('click',()=>nav.classList.toggle('open'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+    const heroBg=document.getElementById('heroBg');window.addEventListener('scroll',()=>{heroBg.style.transform=`translateY(${window.scrollY*.18}px)`});
+    const reveals=document.querySelectorAll('.reveal');const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('active')})},{threshold:.15});reveals.forEach(r=>io.observe(r));
+    document.querySelectorAll('.faq-q').forEach(btn=>btn.addEventListener('click',()=>btn.parentElement.classList.toggle('active')));
+    document.querySelectorAll('.magnetic').forEach(btn=>{btn.addEventListener('mousemove',e=>{const r=btn.getBoundingClientRect();btn.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.16}px,${(e.clientY-r.top-r.height/2)*.16}px)`});btn.addEventListener('mouseleave',()=>btn.style.transform='translate(0,0)')});
   </script>
 </body>
 </html>

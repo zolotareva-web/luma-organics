@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLACK VEIN TATTOO — Grunge Landing</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Arial,Helvetica,sans-serif;background:#070707;color:#f4f4f4;overflow-x:hidden}a{text-decoration:none;color:inherit}button,input,textarea{font-family:inherit}.container{width:min(1180px,calc(100% - 32px));margin:auto}.noise{position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.13;background-image:radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 1px),radial-gradient(circle at 80% 70%,#fff 0 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:6px 6px,10px 10px,44px 44px;mix-blend-mode:screen}.header{position:fixed;top:0;left:0;width:100%;z-index:50;background:rgba(5,5,5,.72);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.14)}.header-inner{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:24px;font-weight:950;letter-spacing:-1px}.logo span{color:#ff1d2d}.nav{display:flex;gap:22px;text-transform:uppercase;font-size:13px;font-weight:900;color:#ddd}.nav a{position:relative}.nav a:after{content:"";position:absolute;left:0;bottom:-8px;width:0;height:2px;background:#ff1d2d;transition:.3s}.nav a:hover:after{width:100%}.burger{display:none;background:none;border:1px solid rgba(255,255,255,.2);color:#fff;width:42px;height:42px;font-size:24px}.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;background:radial-gradient(circle at 20% 24%,rgba(255,29,45,.32),transparent 27%),radial-gradient(circle at 85% 70%,rgba(255,255,255,.12),transparent 22%),linear-gradient(135deg,#050505,#191919 55%,#070707)}.hero-bg{position:absolute;inset:-12%;background:linear-gradient(115deg,transparent 0 31%,rgba(255,29,45,.2) 31% 33%,transparent 33%),repeating-linear-gradient(-8deg,rgba(255,255,255,.055) 0 2px,transparent 2px 14px);will-change:transform}.hero:after{content:"INK / BLOOD / FIRE";position:absolute;right:-70px;bottom:80px;font-size:clamp(52px,9vw,150px);font-weight:950;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);transform:rotate(-8deg)}.hero-content{position:relative;z-index:3;max-width:960px;padding-top:80px}.tag{display:inline-flex;gap:12px;align-items:center;color:#ff1d2d;text-transform:uppercase;font-weight:950;letter-spacing:2px;font-size:13px;margin-bottom:22px}.tag:before{content:"";width:44px;height:2px;background:#ff1d2d}.glitch{position:relative;font-size:clamp(58px,12vw,168px);line-height:.78;letter-spacing:-8px;font-weight:950;text-transform:uppercase;text-shadow:5px 5px 0 #ff1d2d}.glitch:before,.glitch:after{content:attr(data-text);position:absolute;inset:0;opacity:.78;pointer-events:none}.glitch:before{color:#ff1d2d;clip-path:inset(0 0 56% 0);animation:g1 2s infinite linear alternate-reverse}.glitch:after{color:#fff;clip-path:inset(48% 0 0 0);animation:g2 1.5s infinite linear alternate-reverse}@keyframes g1{0%{transform:translate(2px,-2px)}35%{transform:translate(8px,-4px)}36%{transform:translate(-6px,1px)}100%{transform:translate(-2px,-3px)}}@keyframes g2{0%{transform:translate(-3px,2px)}45%{transform:translate(-9px,4px)}46%{transform:translate(7px,-1px)}100%{transform:translate(4px,3px)}}.hero-text{font-size:clamp(18px,2vw,24px);line-height:1.45;color:#d0d0d0;margin:34px 0;max-width:650px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;background:#ff1d2d;border:1px solid #ff1d2d;color:#fff;font-weight:950;text-transform:uppercase;letter-spacing:1px;box-shadow:7px 7px 0 #fff;transition:.25s;cursor:pointer}.btn:hover{background:#fff;color:#050505;box-shadow:7px 7px 0 #ff1d2d;transform:translate(-2px,-2px)}.btn.alt{background:transparent;border-color:#fff;box-shadow:7px 7px 0 #ff1d2d}.ticker{overflow:hidden;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);background:#ff1d2d;color:#fff;white-space:nowrap}.ticker-track{display:inline-block;padding:16px 0;font-size:24px;font-weight:950;text-transform:uppercase;animation:ticker 18s linear infinite}@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}section{position:relative;padding:105px 0;overflow:hidden}.section-title{font-size:clamp(38px,7vw,90px);line-height:.9;letter-spacing:-4px;text-transform:uppercase;margin-bottom:42px}.section-title span{color:#ff1d2d;text-shadow:3px 3px 0 #fff}.grid{display:grid;gap:22px}.about-grid{grid-template-columns:1fr .9fr;align-items:center}.text{font-size:18px;line-height:1.7;color:#cfcfcf}.poster{min-height:430px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(145deg,rgba(255,29,45,.26),transparent 34%),linear-gradient(35deg,#202020,#090909);position:relative;box-shadow:0 28px 70px rgba(0,0,0,.42);overflow:hidden}.poster:before{content:"BLACK\A VEIN";white-space:pre;position:absolute;left:28px;bottom:26px;font-size:72px;line-height:.82;font-weight:950;color:#fff;text-shadow:5px 5px 0 #ff1d2d}.poster svg{position:absolute;right:-35px;top:32px;width:70%;height:70%;opacity:.9}.cards{grid-template-columns:repeat(3,1fr)}.card{position:relative;min-height:220px;padding:28px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(145deg,#171717,#0b0b0b);overflow:hidden;transition:.3s}.card:hover{transform:translateY(-9px) rotate(-1deg);border-color:#ff1d2d;box-shadow:12px 12px 0 rgba(255,29,45,.9)}.card h3{font-size:28px;text-transform:uppercase;margin-bottom:12px}.card p{color:#bbb;line-height:1.55}.card:after{content:"";position:absolute;right:-35px;bottom:-35px;width:120px;height:120px;border:18px solid rgba(255,29,45,.22);border-radius:50%}.portfolio{grid-template-columns:repeat(4,1fr)}.work{aspect-ratio:3/4;min-height:0;position:relative;border:1px solid rgba(255,255,255,.14);overflow:hidden;background:#151515;transition:.35s}.work:hover{transform:scale(1.035);z-index:2}.work img{width:100%;height:100%;object-fit:cover;display:block;filter:none}.work:after{content:attr(data-title);position:absolute;left:16px;bottom:16px;background:#ff1d2d;color:#fff;padding:9px 12px;font-weight:950;text-transform:uppercase}.masters{grid-template-columns:repeat(3,1fr)}.master-img{aspect-ratio:1/1;overflow:hidden;margin:-28px -28px 22px;border-bottom:1px solid rgba(255,255,255,.14)}.master-img img{display:block;width:100%;height:100%;object-fit:cover;filter:none}.steps{counter-reset:step;grid-template-columns:repeat(5,1fr)}.step{min-height:190px;padding:22px;border-left:3px solid #ff1d2d;background:rgba(255,255,255,.045)}.step:before{counter-increment:step;content:"0" counter(step);display:block;font-size:42px;font-weight:950;color:#ff1d2d;margin-bottom:15px}.prices{grid-template-columns:repeat(3,1fr)}.price{padding:34px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(160deg,#171717,#080808)}.price strong{display:block;font-size:42px;color:#ff1d2d;margin:18px 0}.reviews{grid-template-columns:repeat(3,1fr)}.review{padding:28px;background:#111;border:1px dashed rgba(255,255,255,.22);transform:rotate(-1deg)}.review:nth-child(2){transform:rotate(1deg)}.faq-item{border-bottom:1px solid rgba(255,255,255,.16)}.faq-q{width:100%;padding:24px 0;background:none;border:none;color:#fff;text-align:left;font-size:22px;font-weight:950;text-transform:uppercase;display:flex;justify-content:space-between;cursor:pointer}.faq-a{max-height:0;overflow:hidden;color:#c7c7c7;line-height:1.7;transition:.35s}.faq-item.active .faq-a{max-height:160px;padding-bottom:24px}.contact-grid{grid-template-columns:.9fr 1.1fr}.form{display:grid;gap:14px}.form input,.form textarea{width:100%;padding:17px;background:#101010;border:1px solid rgba(255,255,255,.16);color:#fff;font-size:16px;outline:none}.form textarea{min-height:140px;resize:vertical}.footer{padding:35px 0;border-top:1px solid rgba(255,255,255,.14);color:#aaa}.reveal{opacity:0;transform:translateY(42px) rotate(-1deg);transition:.8s ease}.reveal.active{opacity:1;transform:translateY(0) rotate(0)}.sticker{position:absolute;padding:10px 16px;background:#fff;color:#050505;font-weight:950;text-transform:uppercase;transform:rotate(-9deg);box-shadow:7px 7px 0 #ff1d2d}.s1{right:8%;top:120px}.s2{left:5%;bottom:90px;transform:rotate(8deg)}@media(max-width:920px){.nav{position:absolute;top:74px;left:0;width:100%;display:none;flex-direction:column;background:#070707;padding:20px 16px;border-bottom:1px solid rgba(255,255,255,.14)}.nav.open{display:flex}.burger{display:block}.about-grid,.contact-grid,.cards,.masters,.prices,.reviews{grid-template-columns:1fr 1fr}.portfolio{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.glitch{letter-spacing:-4px}}@media(max-width:620px){section{padding:76px 0}.about-grid,.contact-grid,.cards,.masters,.prices,.reviews,.portfolio,.steps{grid-template-columns:1fr}.hero-content{padding-top:90px}.section-title{letter-spacing:-2px}.poster{min-height:330px}.poster:before{font-size:54px}.work{height:auto}.ticker-track{font-size:18px}.sticker{display:none}.logo{font-size:20px}}
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="#hero">BLACK <span>VEIN</span></a>
+      <nav class="nav" id="nav">
+        <a href="#about">О студии</a><a href="#styles">Стили</a><a href="#portfolio">Портфолио</a><a href="#masters">Мастера</a><a href="#price">Прайс</a><a href="#contact">Запись</a>
+      </nav>
+      <button class="burger" id="burger">☰</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="container hero-content">
+        <div class="tag">tattoo studio / since 2018</div>
+        <h1 class="glitch" data-text="BLACK VEIN">BLACK VEIN</h1>
+        <p class="hero-text">Авторские татуировки в дерзком гранж-стиле: чернила, характер и эскизы, которые не выглядят как обои из Pinterest.</p>
+        <div style="display:flex;gap:18px;flex-wrap:wrap">
+          <a href="#contact" class="btn magnetic">Записаться</a>
+          <a href="#portfolio" class="btn alt">Смотреть работы</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker"><div class="ticker-track">BLACKWORK ✦ REALISM ✦ OLD SCHOOL ✦ LETTERING ✦ MINIMAL ✦ NEO TRADITIONAL ✦ BLACKWORK ✦ REALISM ✦ OLD SCHOOL ✦ LETTERING ✦ MINIMAL ✦ NEO TRADITIONAL ✦ </div></div>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <span class="sticker s1">no regrets</span>
+      <div class="container grid about-grid reveal">
+        <div>
+          <div class="tag">о студии</div>
+          <h2 class="section-title">Чернила <span>с характером</span></h2>
+          <p class="text">BLACK VEIN TATTOO — это студия для тех, кто хочет не просто рисунок на коже, а визуальный след. Мы делаем индивидуальные эскизы, работаем стерильно, честно обсуждаем идею и доводим тату до состояния «да, это оно».</p>
+        </div>
+        <div class="poster">
+          <svg viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M250 54C312 114 391 126 402 214C414 314 337 425 250 450C163 425 86 314 98 214C109 126 188 114 250 54Z" stroke="white" stroke-width="18"/>
+            <path d="M162 238C190 207 218 207 246 238C274 207 302 207 330 238" stroke="#ff1d2d" stroke-width="18" stroke-linecap="round"/>
+            <path d="M250 122V404" stroke="white" stroke-width="15" stroke-linecap="round"/>
+            <path d="M185 330C222 357 278 357 315 330" stroke="#ff1d2d" stroke-width="16" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- STYLES -->
+    <section id="styles">
+      <div class="container reveal">
+        <div class="tag">наши стили</div>
+        <h2 class="section-title">Выбери свой <span>след</span></h2>
+        <div class="grid cards">
+          <div class="card"><h3>Blackwork</h3><p>Плотный черный, графика, символы, мощные формы и максимальный контраст.</p></div>
+          <div class="card"><h3>Realism</h3><p>Портреты, детали, объем и реалистичная глубина изображения.</p></div>
+          <div class="card"><h3>Old School</h3><p>Классика: жирный контур, яркие цвета, розы, черепа, кинжалы.</p></div>
+          <div class="card"><h3>Lettering</h3><p>Надписи, шрифты, каллиграфия и фразы, которые не хочется объяснять каждому второму.</p></div>
+          <div class="card"><h3>Minimal</h3><p>Тонкие линии, чистые формы и спокойная эстетика без лишнего шума.</p></div>
+          <div class="card"><h3>Neo Traditional</h3><p>Яркие композиции, декоративность и современная подача классики.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+      <span class="sticker s2">fresh ink</span>
+      <div class="container reveal">
+        <div class="tag">портфолио</div>
+        <h2 class="section-title">Работы <span>мастеров</span></h2>
+        <div class="grid portfolio">
+          <div class="work" data-title="dragon"><img alt="Татуировка дракона в стиле blackwork" src="images/dragon.webp" width="900" height="1200" loading="lazy" decoding="async"></div>
+          <div class="work" data-title="skull"><img alt="Реалистичная чёрно-серая татуировка черепа" src="images/skull.webp" width="900" height="1200" loading="lazy" decoding="async"></div>
+          <div class="work" data-title="lettering"><img alt="Готический леттеринг NO PAIN NO STORY" src="images/lettering.webp" width="900" height="1200" loading="lazy" decoding="async"></div>
+          <div class="work" data-title="rose"><img alt="Красная роза в стиле old school" src="images/rose.webp" width="900" height="1200" loading="lazy" decoding="async"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MASTERS -->
+    <section id="masters">
+      <div class="container reveal">
+        <div class="tag">команда</div>
+        <h2 class="section-title">Мастера <span>иглы</span></h2>
+        <div class="grid masters">
+          <div class="card"><div class="master-img"><img alt="Рэй — мастер blackwork и графики" src="images/ray.webp" width="900" height="900" loading="lazy" decoding="async"></div><h3>Рэй</h3><p>Blackwork, графика, крупные проекты. Опыт 8 лет.</p></div>
+          <div class="card"><div class="master-img"><img alt="Ника — мастер реализма" src="images/nika.webp" width="900" height="900" loading="lazy" decoding="async"></div><h3>Ника</h3><p>Realism, портреты, мягкая детализация. Опыт 6 лет.</p></div>
+          <div class="card"><div class="master-img"><img alt="Марк — мастер old school и леттеринга" src="images/mark.webp" width="900" height="900" loading="lazy" decoding="async"></div><h3>Марк</h3><p>Old School, lettering, цветные композиции. Опыт 7 лет.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section>
+      <div class="container reveal">
+        <div class="tag">процесс</div>
+        <h2 class="section-title">Как мы <span>работаем</span></h2>
+        <div class="grid steps"><div class="step"><h3>Консультация</h3><p>Обсуждаем идею.</p></div><div class="step"><h3>Эскиз</h3><p>Рисуем под тебя.</p></div><div class="step"><h3>Подготовка</h3><p>Стерильно и спокойно.</p></div><div class="step"><h3>Сеанс</h3><p>Делаем тату.</p></div><div class="step"><h3>Уход</h3><p>Объясняем заживление.</p></div></div>
+      </div>
+    </section>
+
+    <!-- PRICE -->
+    <section id="price">
+      <div class="container reveal">
+        <div class="tag">прайс</div>
+        <h2 class="section-title">Стоимость <span>работ</span></h2>
+        <div class="grid prices"><div class="price"><h3>Мини-сеанс</h3><strong>от 3 000 ₽</strong><p>Небольшие тату, символы, надписи.</p></div><div class="price"><h3>Индивидуальный эскиз</h3><strong>от 5 000 ₽</strong><p>Разработка уникальной идеи.</p></div><div class="price"><h3>Перекрытие</h3><strong>от 7 000 ₽</strong><p>Исправление или cover-up старой тату.</p></div></div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section>
+      <div class="container reveal">
+        <div class="tag">отзывы</div>
+        <h2 class="section-title">Клиенты <span>говорят</span></h2>
+        <div class="grid reviews"><div class="review"><p>«Сделали эскиз лучше, чем я представляла. Атмосфера огонь.»</p><br><b>— Алина</b></div><div class="review"><p>«Чисто, спокойно, профессионально. Тату зажила идеально.»</p><br><b>— Дима</b></div><div class="review"><p>«Пришел с кривой идеей, ушел с нормальной тату. Магия.»</p><br><b>— Кирилл</b></div></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+      <div class="container reveal">
+        <div class="tag">faq</div>
+        <h2 class="section-title">Вопросы <span>без паники</span></h2>
+        <div class="faq-item"><button class="faq-q">Больно ли делать тату? <span>+</span></button><div class="faq-a">Ощущения зависят от места и размера. Перед сеансом мастер расскажет, чего ожидать.</div></div>
+        <div class="faq-item"><button class="faq-q">Как подготовиться? <span>+</span></button><div class="faq-a">Выспаться, поесть, не пить алкоголь за сутки и взять удобную одежду.</div></div>
+        <div class="faq-item"><button class="faq-q">Как ухаживать? <span>+</span></button><div class="faq-a">После сеанса дадим подробную памятку по уходу и заживлению.</div></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container grid contact-grid reveal">
+        <div><div class="tag">запись</div><h2 class="section-title">Забей дату <span>на коже</span></h2><p class="text">Оставь заявку — мы свяжемся, уточним идею, размер, место и подберем мастера.</p><br><p class="text"><b>Адрес:</b> ул. Чернильная, 13<br><b>Телефон:</b> +7 999 000-13-13<br><b>Время:</b> 11:00–22:00</p></div>
+        <form class="form"><input placeholder="Имя"><input placeholder="Телефон"><input placeholder="Идея тату"><textarea placeholder="Опиши размер, место и стиль"></textarea><button class="btn" type="button">Отправить заявку</button></form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container">© 2026 BLACK VEIN TATTOO.</div></footer>
+
+  <script>
+    const burger=document.getElementById('burger'),nav=document.getElementById('nav');burger.addEventListener('click',()=>nav.classList.toggle('open'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+    const heroBg=document.getElementById('heroBg');window.addEventListener('scroll',()=>{heroBg.style.transform=`translateY(${window.scrollY*.18}px)`});
+    const reveals=document.querySelectorAll('.reveal');const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('active')})},{threshold:.15});reveals.forEach(r=>io.observe(r));
+    document.querySelectorAll('.faq-q').forEach(btn=>btn.addEventListener('click',()=>btn.parentElement.classList.toggle('active')));
+    document.querySelectorAll('.magnetic').forEach(btn=>{btn.addEventListener('mousemove',e=>{const r=btn.getBoundingClientRect();btn.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.16}px,${(e.clientY-r.top-r.height/2)*.16}px)`});btn.addEventListener('mouseleave',()=>btn.style.transform='translate(0,0)')});
+  </script>
+</body>
+</html>
