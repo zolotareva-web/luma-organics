@@ -27,7 +27,7 @@
       background-size:300% 300%;
       animation:bgMove 16s ease infinite;
       overflow-x:hidden;
-      cursor:none;
+      cursor:auto;
     }
     @keyframes bgMove{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
 
@@ -82,10 +82,16 @@
     .about-image{min-height:520px;border-radius:44px;background:linear-gradient(to top,rgba(247,243,238,.88),rgba(247,243,238,.05)),url('https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=1000&q=80') center/cover;box-shadow:var(--shadow);position:relative;overflow:hidden}
 
     /* Cards */
-    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.card{position:relative;padding:26px;border-radius:32px;background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.74);box-shadow:0 16px 45px rgba(45,45,45,.07);transition:.45s ease;overflow:hidden;backdrop-filter:blur(14px)}
+    .grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.card{position:relative;padding:26px;border-radius:32px;background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.74);box-shadow:0 16px 45px rgba(45,45,45,.07);transition:.45s ease;overflow:hidden;backdrop-filter:blur(14px)}
     .card:hover{transform:translateY(-12px);box-shadow:0 28px 70px rgba(45,45,45,.13)}
-    .product-card{min-height:410px;display:flex;flex-direction:column;justify-content:space-between}.product-art{height:215px;display:flex;align-items:flex-end;justify-content:center;gap:12px;background:radial-gradient(circle at 50% 82%,rgba(138,154,91,.16),transparent 42%);border-radius:28px;margin-bottom:22px}
-    .mini-bottle{width:64px;height:158px;border-radius:28px 28px 16px 16px;background:linear-gradient(90deg,#fff,#E3D4C3,#fff);position:relative}.mini-bottle::before{content:"";position:absolute;top:-26px;left:20px;width:24px;height:34px;border-radius:10px;background:#fff}.mini-jar{width:92px;height:74px;border-radius:24px;background:linear-gradient(90deg,#fff,#DCCBB8,#fff);position:relative}.mini-jar::before{content:"";position:absolute;top:-22px;left:8px;width:76px;height:28px;border-radius:50%;background:#fff}.price{font-weight:800;margin-top:14px;color:var(--olive)}
+    .product-card{min-width:0;min-height:0;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+    .product-art{width:100%;aspect-ratio:1/1;border-radius:22px;overflow:hidden;background:#eee3d7;margin-bottom:20px}
+    .product-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s ease}
+    .product-card:hover .product-art img{transform:scale(1.035)}
+    .product-card h3{margin:0 12px 7px;font-size:clamp(23px,2.1vw,28px);line-height:1.1}
+    .product-card p{margin:0 12px;line-height:1.6;font-size:15px}
+    .price{font-weight:800;margin:0 12px 12px;color:#667541}
+    @media(max-width:620px){.product-card{padding:12px}.product-card h3{font-size:28px}.product-card p{font-size:16px}}
 
     .ingredients .card{min-height:230px}.icon{width:58px;height:58px;border-radius:22px;background:linear-gradient(135deg,rgba(138,154,91,.22),rgba(220,203,184,.54));display:grid;place-items:center;margin-bottom:24px;font-size:26px}
     .benefits{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(220,203,184,.18))}.reviews .card{min-height:260px}.stars{color:var(--olive);letter-spacing:3px;margin-bottom:20px}
@@ -101,8 +107,9 @@
 
     .reveal{opacity:0;transform:translateY(34px);transition:1s cubic-bezier(.2,.8,.2,1)}.reveal.visible{opacity:1;transform:none}
 
-    @media(max-width:980px){.nav{display:none;position:absolute;top:76px;left:0;right:0;background:rgba(247,243,238,.96);border-radius:26px;padding:22px;box-shadow:var(--soft-shadow);flex-direction:column}.nav.open{display:flex}.menu-btn{display:block}.hero-grid,.about-grid,.contacts-grid{grid-template-columns:1fr}.grid-4{grid-template-columns:repeat(2,1fr)}.hero-visual{min-height:560px}}
+    @media(max-width:980px){.nav{display:none;position:absolute;top:76px;left:0;right:0;background:rgba(247,243,238,.96);border-radius:26px;padding:22px;box-shadow:var(--soft-shadow);flex-direction:column}.nav.open{display:flex}.menu-btn{display:block}.hero-grid,.about-grid,.contacts-grid{grid-template-columns:1fr}.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-visual{min-height:560px}}
     @media(max-width:620px){body{cursor:auto}section{padding:82px 16px}.header{top:10px;width:calc(100% - 20px)}.logo{font-size:12px}.hero{padding-top:110px}.hero-visual{min-height:470px;border-radius:34px}.hero-photo{inset:14px;border-radius:28px}.hero-product-stage{scale:.78;bottom:8px}.grid-4{grid-template-columns:1fr}.form{flex-direction:column}.newsletter-box{padding:34px 24px}.footer-inner{flex-direction:column}.cursor-glow{display:none}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.cursor-glow{display:none}}
   </style>
 </head>
 <body>
@@ -160,10 +167,10 @@
       <div class="eyebrow reveal">bestsellers</div>
       <h2 class="reveal">Популярные продукты</h2>
       <div class="grid-4">
-        <article class="card product-card reveal"><div><div class="product-art"><span class="mini-bottle"></span></div><h3>Pure Dew Serum</h3><p>Увлажняющая сыворотка с алоэ и зеленым чаем.</p></div><div class="price">3 900 ₽</div></article>
-        <article class="card product-card reveal"><div><div class="product-art"><span class="mini-jar"></span></div><h3>Velvet Cream</h3><p>Питательный крем с маслом ши и керамидами.</p></div><div class="price">4 600 ₽</div></article>
-        <article class="card product-card reveal"><div><div class="product-art"><span class="mini-bottle"></span><span class="mini-jar"></span></div><h3>Calm Mist</h3><p>Тонизирующий мист с лавандой и минералами.</p></div><div class="price">2 700 ₽</div></article>
-        <article class="card product-card reveal"><div><div class="product-art"><span class="mini-bottle"></span></div><h3>Glow Oil</h3><p>Легкое масло для сияния и восстановления барьера.</p></div><div class="price">4 200 ₽</div></article>
+        <article class="card product-card reveal"><div><div class="product-art"><img src="images/pure-dew-serum.webp" alt="Pure Dew Serum — увлажняющая сыворотка" width="1000" height="1000" loading="lazy" decoding="async"></div><h3>Pure Dew Serum</h3><p>Увлажняющая сыворотка с алоэ и зеленым чаем.</p></div><div class="price">3 900 ₽</div></article>
+        <article class="card product-card reveal"><div><div class="product-art"><img src="images/velvet-cream.webp" alt="Velvet Cream — питательный крем" width="1000" height="1000" loading="lazy" decoding="async"></div><h3>Velvet Cream</h3><p>Питательный крем с маслом ши и керамидами.</p></div><div class="price">4 600 ₽</div></article>
+        <article class="card product-card reveal"><div><div class="product-art"><img src="images/calm-mist.webp" alt="Calm Mist — тонизирующий мист" width="1000" height="1000" loading="lazy" decoding="async"></div><h3>Calm Mist</h3><p>Тонизирующий мист с лавандой и минералами.</p></div><div class="price">2 700 ₽</div></article>
+        <article class="card product-card reveal"><div><div class="product-art"><img src="images/glow-oil.webp" alt="Glow Oil — масло для лица" width="1000" height="1000" loading="lazy" decoding="async"></div><h3>Glow Oil</h3><p>Легкое масло для сияния и восстановления барьера.</p></div><div class="price">4 200 ₽</div></article>
       </div>
     </div>
   </section>
